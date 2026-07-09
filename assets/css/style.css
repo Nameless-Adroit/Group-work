@@ -316,6 +316,55 @@ tr:hover {
     background-color: rgba(31, 41, 55, 0.4);
 }
 
+/* --- products.php Specific Styles --- */
+
+/* Align the title and the "Add Product" button horizontally */
+.card-header-flex {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-bottom: none; 
+    padding-bottom: 0;
+}
+
+/* Push the table down slightly from the header */
+.table-wrapper {
+    margin-top: 1.5rem;
+}
+
+/* Style for the clickable product names */
+.product-link {
+    color: #818cf8; 
+    text-decoration: none; 
+    font-weight: 600;
+}
+.product-link:hover {
+    text-decoration: underline;
+}
+
+/* Keep the action buttons next to each other */
+.action-buttons {
+    display: inline-flex; 
+    gap: 0.5rem;
+    margin-top: 0;
+}
+
+/* Specific style for the yellow "Edit" button */
+.btn-warning {
+    color: #fbbf24; 
+    border-color: rgba(251, 191, 36, 0.3);
+}
+.btn-warning:hover {
+    background-color: rgba(251, 191, 36, 0.1);
+}
+
+/* Style for when the table is completely empty */
+.empty-state {
+    text-align: center; 
+    color: var(--text-muted); 
+    padding: 2rem;
+}
+
 /* Stock Status Badges */
 .badge {
     display: inline-flex;

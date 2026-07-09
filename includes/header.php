@@ -1,5 +1,5 @@
 <?php
-    require_once 'db.php';
+    require_once __DIR__ . '/db.php';
     $current_page = basename($_SERVER['PHP_SELF']);
     $titles = [
     'add_product.php' => 'Add Product',
