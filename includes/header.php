@@ -1,5 +1,18 @@
 <?php
     require_once 'db.php';
+    $current_page = basename($_SERVER['PHP_SELF']);
+    $titles = [
+    'add_product.php' => 'Add Product',
+    'products.php' => 'Products Catalogue',
+    'edit_product.php' => 'Edit Product',
+    'delete_product.php' => 'Confirm Delete',
+    'view_product.php' => 'View Product',
+    'record_sale.php' => 'Record Sale',
+    'sales_history.php' => 'Sales History',
+    'report.php' => 'Reports'
+];
+$page_title = $titles[$current_page] ?? 'Duka Bora Inventory System';
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -7,7 +20,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo isset($page_title) ? htmlspecialchars($page_title) . " - Duka Bora" : "Duka Bora Inventory System"; ?></title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
     
