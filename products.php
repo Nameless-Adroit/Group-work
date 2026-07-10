@@ -1,18 +1,19 @@
 <?php
 require_once 'includes/header.php';
 
-// Session messages
-foreach (['success_message' => 'success', 'error_message' => 'error'] as $key => $type) {
-    if (isset($_SESSION[$key])) {
-        $icon = $type === 'success' ? '✓' : '⚠️';
-        echo "<div class=\"alert alert-$type\">$icon " . htmlspecialchars($_SESSION[$key]) . '</div>';
-        unset($_SESSION[$key]);
-    }
+// Display session messages (success or error)
+if (isset($_SESSION['success_message'])) {
+    echo '<div class="alert alert-success">✓ ' . htmlspecialchars($_SESSION['success_message']) . '</div>';
+    unset($_SESSION['success_message']);
+}
+if (isset($_SESSION['error_message'])) {
+    echo '<div class="alert alert-error">⚠️ ' . htmlspecialchars($_SESSION['error_message']) . '</div>';
+    unset($_SESSION['error_message']);
 }
 
 // Last viewed product cookie
 if (isset($_COOKIE['last_viewed_product'])) {
-    echo '<div class="alert alert-cookie">ℹ️ <strong>Last Viewed Product:</strong> ' . htmlspecialchars($_COOKIE['last_viewed_product']) . '</div>';
+    echo '<div class="alert alert-cookie"><strong>Last Viewed Product:</strong> ' . htmlspecialchars($_COOKIE['last_viewed_product']) . '</div>';
 }
 
 // Returns [badge_class, badge_text] for a given stock quantity
@@ -36,6 +37,9 @@ if (!$result) {
 }
 
 $products = $result->fetch_all(MYSQLI_ASSOC);
+
+// Free the database result memory now that the data is safely in our associative array
+$result->free();
 ?>
 
 <div class="card">
@@ -48,8 +52,7 @@ $products = $result->fetch_all(MYSQLI_ASSOC);
         <table>
             <thead>
                 <tr>
-                    <th>Product Name</th><th>Category</th><th>Supplier</th>
-                    <th>Price</th><th>Stock Status</th><th>Actions</th>
+                    <th>Product Name</th><th>Price</th><th>Stock Status</th><th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -59,10 +62,8 @@ $products = $result->fetch_all(MYSQLI_ASSOC);
                     [$badgeClass, $badgeText] = stock_badge($p['stock_qty']); ?>
                     <tr>
                         <td><a href="view_product.php?id=<?= intval($p['product_id']) ?>" class="product-link"><?= htmlspecialchars($p['name']) ?></a></td>
-                        <td><?= htmlspecialchars($p['category_name']) ?></td>
-                        <td><?= htmlspecialchars($p['supplier_name']) ?></td>
                         <td>TSh <?= number_format($p['price'], 2) ?></td>
-                        <td><span class="badge <?= $badgeClass ?>"><?= $badgeText ?></span></td>
+                        <td><span class="badge <?= $badgeClass ?>"><?= $badgeText ?> <?php echo $p['stock_qty'] ?></span></td>
                         <td>
                             <div class="btn-group action-buttons">
                                 <a href="view_product.php?id=<?= intval($p['product_id']) ?>" class="btn btn-secondary btn-sm" title="View details">View</a>

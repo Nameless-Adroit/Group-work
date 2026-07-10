@@ -1,495 +1,153 @@
-/* duka-bora/style.css */
-/* Premium Custom Design System for Duka Bora Inventory Management System */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
-
+/* --- Color palette & shared tokens ---
+   Change colors here and they update everywhere. */
 :root {
-    --bg-color: #0b0f19;
-    --surface-color: #162f64;
-    --surface-hover: #1f2937;
-    --primary-color: #4f46e5;
-    --primary-hover: #4338ca;
-    --text-color: #f3f4f6;
-    --text-muted: #9ca3af;
-    --border-color: #1f2937;
-    
-    --badge-in-stock: #10b981;
-    --badge-in-stock-bg: rgba(16, 185, 129, 0.15);
-    --badge-low-stock: #f59e0b;
-    --badge-low-stock-bg: rgba(245, 158, 11, 0.15);
-    --badge-out-stock: #ef4444;
-    --badge-out-stock-bg: rgba(239, 68, 68, 0.15);
-    
-    --success-color: #10b981;
-    --error-color: #ef4444;
-    --transition-speed: 0.2s;
+    --bg:#a0a2a5;             /* page background */
+    --surface:#ffffff;        /* cards, header, nav */
+    --surface-hover:#eef0f3;  /* hover background for table rows and secondary buttons */
+    --primary:#5b5fc7;        /* main accent: links, buttons, active nav tab */
+    --primary-hover:#4c50ad;  /* accent on hover */
+    --text:#1f2937;           /* main text color  */
+    --muted:#6b7280;          /* secondary text: labels, timestamps, helper text */
+    --border:#e2e5ea;         /* borders on cards, inputs, table cells */
+
+    /* Stock-status colors */
+    --in-stock:#3f9c6d;      --in-stock-bg:#eaf6ef;
+    --low-stock:#c78a2e;     --low-stock-bg:#fbf3e6;
+    --out-stock:#c14f4f;     --out-stock-bg:#fbeaea;
+
+    --radius:8px; --radius-lg:12px; --speed:.15s;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
+/* --- Base / reset --- */
+* { box-sizing:border-box; margin:0; padding:0; }
 body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    line-height: 1.6;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    font-family:'Plus Jakarta Sans', system-ui, sans-serif;
+    background:var(--bg); color:var(--text); line-height:1.6;
+    display:flex; flex-direction:column; min-height:100vh; /* footer sticks to bottom */
 }
+h1 { font-size:1.5rem; font-weight:700; margin-bottom:1.5rem; }
 
-/* Header & Logo styling */
+/* --- Top header banner (logo + shop name) --- */
 .header-banner {
-    background-color: var(--surface-color);
-    border-bottom: 1px solid var(--border-color);
-    padding: 1.5rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    background:var(--surface); border-bottom:1px solid var(--border);
+    padding:1.25rem 2rem; display:flex; justify-content:space-between; align-items:center;
 }
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-}
-
-.logo-icon {
-    font-size: 1.8rem;
-    background: linear-gradient(135deg, var(--primary-color), #818cf8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    font-weight: 800;
-}
-
-.logo-text {
-    font-size: 1.4rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: #ffffff;
-}
-
+.logo-container { display:flex; align-items:center; gap:.6rem; }
+.logo-icon { font-size:1.6rem; }
+.logo-text { font-size:1.25rem; font-weight:700; }
 .logo-badge {
-    background: rgba(79, 70, 229, 0.1);
-    border: 1px solid rgba(79, 70, 229, 0.3);
-    color: #818cf8;
-    padding: 0.15rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
+    background:#eef0fb; color:var(--primary); padding:.15rem .5rem; border-radius:4px;
+    font-size:.7rem; font-weight:700; text-transform:uppercase;
 }
 
-/* Navigation bar */
-.navbar {
-    background-color: var(--surface-color);
-    border-bottom: 1px solid var(--border-color);
-    padding: 0 2rem;
-    overflow-x: auto;
-}
-
-.navbar ul {
-    display: flex;
-    list-style: none;
-    gap: 1.5rem;
-}
-
+/* --- Main navigation bar ---
+   nav.php adds the "active" class to the current page's <li>,
+   this one rule is what highlights it consistently everywhere. */
+.navbar { background:var(--surface); border-bottom:1px solid var(--border); padding:0 2rem; }
+.navbar ul { display:flex; list-style:none; gap:1.5rem; }
 .navbar a {
-    color: var(--text-muted);
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 1.25rem 0.25rem;
-    display: inline-block;
-    border-bottom: 2px solid transparent;
-    transition: all var(--transition-speed) ease;
+    color:var(--muted); text-decoration:none; font-weight:600; font-size:.9rem;
+    padding:1rem .1rem; display:inline-block; border-bottom:2px solid transparent; transition:var(--speed);
 }
+.navbar a:hover, .navbar li.active a { color:var(--primary); border-bottom-color:var(--primary); }
 
-.navbar a:hover, .navbar li.active a {
-    color: #ffffff;
-    border-bottom-color: var(--primary-color);
-}
+/* --- Page content wrapper --- */
+.container { flex:1; max-width:1100px; width:100%; margin:0 auto; padding:2rem; }
 
-/* Page layouts */
-.container {
-    flex: 1;
-    max-width: 1200px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 2rem;
-}
-
-h1 {
-    font-size: 1.75rem;
-    font-weight: 700;
-    margin-bottom: 1.5rem;
-    color: #ffffff;
-}
-
-/* Alert Notification Banners */
+/* --- Alert banners (success / error / info) --- */
 .alert {
-    padding: 1rem 1.25rem;
-    border-radius: 8px;
-    margin-bottom: 1.5rem;
-    font-size: 0.9rem;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    border: 1px solid transparent;
+    padding:.85rem 1.1rem; border-radius:var(--radius); margin-bottom:1.5rem;
+    font-size:.9rem; font-weight:500; border:1px solid transparent;
 }
+.alert-success { background:var(--in-stock-bg); border-color:#cdeaD9; color:#2d6a4a; }
+.alert-error   { background:var(--out-stock-bg); border-color:#f2caca; color:#9c3a3a; }
+.alert-cookie  { background:#eef0fb; border-color:#d3d6f5; color:#4c50ad; }
 
-.alert-success {
-    background-color: rgba(16, 185, 129, 0.1);
-    border-color: rgba(16, 185, 129, 0.2);
-    color: #34d399;
-}
-
-.alert-error {
-    background-color: rgba(239, 68, 68, 0.1);
-    border-color: rgba(239, 68, 68, 0.2);
-    color: #f87171;
-}
-
-.alert-cookie {
-    background-color: rgba(79, 70, 229, 0.1);
-    border-color: rgba(79, 70, 229, 0.2);
-    color: #a5b4fc;
-}
-
-/* Cards & Layout Panels */
+/* --- Card container, used on most pages as the main content box --- */
 .card {
-    background-color: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1.75rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-    margin-bottom: 2rem;
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:1.5rem; box-shadow:0 1px 3px rgba(0,0,0,.04); margin-bottom:1.5rem;
 }
+.card-header { margin-bottom:1.25rem; border-bottom:1px solid var(--border); padding-bottom:.75rem; }
+.card-header-flex { display:flex; justify-content:space-between; align-items:center; border-bottom:none; padding-bottom:0; }
+.card-title { font-size:1.1rem; font-weight:700; }
 
-.card-header {
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 0.75rem;
-}
-
-.card-title {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: #ffffff;
-}
-
-/* Form Styles */
-.form-group {
-    margin-bottom: 1.25rem;
-}
-
-.form-label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--text-muted);
-}
-
+/* --- Forms (add/edit product, record sale) --- */
+.form-group { margin-bottom:1.1rem; }
+.form-label { display:block; margin-bottom:.4rem; font-size:.85rem; font-weight:600; color:var(--muted); }
 .form-control {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    font-family: inherit;
-    font-size: 0.95rem;
-    background-color: var(--bg-color);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    color: #ffffff;
-    transition: all var(--transition-speed) ease;
+    width:100%; padding:.65rem .9rem; font:inherit; font-size:.9rem;
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+    color:var(--text); transition:var(--speed);
 }
-
-.form-control:focus {
-    outline: none;
-    border-color: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
-}
-
+.form-control:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px #e4e5f7; }
 select.form-control {
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239ca3af'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-    background-size: 1.25rem;
-    padding-right: 2.5rem;
+    /* custom dropdown arrow so <select> matches the flat input style */
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right .9rem center; background-size:1.1rem; padding-right:2.25rem;
 }
 
-/* Buttons */
+/* --- Buttons ---
+   .btn is the shared base; each modifier only overrides color. */
 .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    font-family: inherit;
-    font-size: 0.95rem;
-    font-weight: 600;
-    border-radius: 8px;
-    border: 1px solid transparent;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all var(--transition-speed) ease;
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    padding:.65rem 1.25rem; font:inherit; font-size:.9rem; font-weight:600;
+    border-radius:var(--radius); border:1px solid transparent; cursor:pointer;
+    text-decoration:none; transition:var(--speed);
 }
+.btn-primary   { background:var(--primary); color:#fff; }
+.btn-primary:hover   { background:var(--primary-hover); }
+.btn-secondary { background:var(--surface); border-color:var(--border); color:var(--text); }
+.btn-secondary:hover { background:var(--surface-hover); }
+.btn-danger    { background:var(--out-stock); color:#fff; }
+.btn-danger:hover    { background:#a63f3f; }
+.btn-warning   { color:var(--low-stock); border-color:#f0dbb0; }
+.btn-warning:hover   { background:var(--low-stock-bg); }
+.btn-sm { padding:.35rem .7rem; font-size:.8rem; border-radius:6px; } /* smaller buttons, used in table rows */
+.btn-group, .action-buttons { display:flex; gap:.6rem; margin-top:1.25rem; } /* form submit rows */
+.action-buttons { display:inline-flex; margin-top:0; } /* row-level action buttons inside tables */
 
-.btn-primary {
-    background-color: var(--primary-color);
-    color: #ffffff;
-}
+/* --- Tables (products list, sales history, reports) --- */
+.table-responsive { overflow-x:auto; border:1px solid var(--border); border-radius:var(--radius); }
+.table-wrapper { margin-top:1.25rem; }
+table { width:100%; border-collapse:collapse; text-align:left; }
+th, td { padding:.85rem 1.1rem; border-bottom:1px solid var(--border); }
+th { font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:var(--surface-hover); }
+tr:hover { background:var(--surface-hover); }
+tr:nth-child(even) { background:var(--surface-hover); }
+tr:hover { background:var(--surface-hover); }
+.product-link { color:var(--primary); text-decoration:none; font-weight:600; }
+.product-link:hover { text-decoration:underline; }
+.empty-state { text-align:center; color:var(--muted); padding:2rem; } /* "no products yet" message */
 
-.btn-primary:hover {
-    background-color: var(--primary-hover);
-}
+/* --- Stock status badges (In Stock / Low Stock / Out of Stock) --- */
+.badge { display:inline-flex; align-items:center; gap:.3rem; font-size:.7rem; font-weight:700; padding:.2rem .55rem; border-radius:9999px; }
+.badge::before { content:""; width:6px; height:6px; border-radius:50%; } /* small status dot */
+.badge-in-stock  { color:var(--in-stock);  background:var(--in-stock-bg); }
+.badge-in-stock::before  { background:var(--in-stock); }
+.badge-low-stock { color:var(--low-stock); background:var(--low-stock-bg); }
+.badge-low-stock::before { background:var(--low-stock); }
+.badge-out-stock { color:var(--out-stock); background:var(--out-stock-bg); }
+.badge-out-stock::before { background:var(--out-stock); }
 
-.btn-secondary {
-    background-color: transparent;
-    border-color: var(--border-color);
-    color: var(--text-color);
-}
+/* --- Report page: metric cards + tables --- */
+.grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:1.25rem; margin-bottom:1.5rem; }
+.report-metric { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.25rem; }
+.report-metric-title { font-size:.75rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; margin-bottom:.4rem; }
+.report-metric-value { font-size:1.75rem; font-weight:700; }
+.report-metric-desc { font-size:.78rem; color:var(--muted); margin-top:.4rem; }
 
-.btn-secondary:hover {
-    background-color: var(--surface-hover);
-}
+/* --- Footer --- */
+.footer { background:var(--surface); border-top:1px solid var(--border); padding:1.25rem; text-align:center; color:var(--muted); font-size:.8rem; margin-top:auto; }
 
-.btn-danger {
-    background-color: var(--error-color);
-    color: #ffffff;
-}
-
-.btn-danger:hover {
-    background-color: #dc2626;
-}
-
-.btn-sm {
-    padding: 0.4rem 0.8rem;
-    font-size: 0.85rem;
-    border-radius: 6px;
-}
-
-.btn-group {
-    display: flex;
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-}
-
-/* Table Styles */
-.table-responsive {
-    overflow-x: auto;
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    background-color: var(--surface-color);
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    text-align: left;
-}
-
-th, td {
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--border-color);
-}
-
-th {
-    font-size: 0.85rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--text-muted);
-    background-color: rgba(31, 41, 55, 0.4);
-}
-
-/* Alternating Row Colours (Module 4 UI Design Requirement) */
-tr:nth-child(even) {
-    background-color: rgba(31, 41, 55, 0.2);
-}
-
-tr:hover {
-    background-color: rgba(31, 41, 55, 0.4);
-}
-
-/* --- products.php Specific Styles --- */
-
-/* Align the title and the "Add Product" button horizontally */
-.card-header-flex {
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    border-bottom: none; 
-    padding-bottom: 0;
-}
-
-/* Push the table down slightly from the header */
-.table-wrapper {
-    margin-top: 1.5rem;
-}
-
-/* Style for the clickable product names */
-.product-link {
-    color: #818cf8; 
-    text-decoration: none; 
-    font-weight: 600;
-}
-.product-link:hover {
-    text-decoration: underline;
-}
-
-/* Keep the action buttons next to each other */
-.action-buttons {
-    display: inline-flex; 
-    gap: 0.5rem;
-    margin-top: 0;
-}
-
-/* Specific style for the yellow "Edit" button */
-.btn-warning {
-    color: #fbbf24; 
-    border-color: rgba(251, 191, 36, 0.3);
-}
-.btn-warning:hover {
-    background-color: rgba(251, 191, 36, 0.1);
-}
-
-/* Style for when the table is completely empty */
-.empty-state {
-    text-align: center; 
-    color: var(--text-muted); 
-    padding: 2rem;
-}
-
-/* Stock Status Badges */
-.badge {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 0.25rem 0.5rem;
-    border-radius: 9999px;
-    gap: 0.35rem;
-}
-
-.badge::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    display: inline-block;
-}
-
-.badge-in-stock {
-    color: var(--badge-in-stock);
-    background-color: var(--badge-in-stock-bg);
-}
-.badge-in-stock::before {
-    background-color: var(--badge-in-stock);
-}
-
-.badge-low-stock {
-    color: var(--badge-low-stock);
-    background-color: var(--badge-low-stock-bg);
-}
-.badge-low-stock::before {
-    background-color: var(--badge-low-stock);
-}
-
-.badge-out-stock {
-    color: var(--badge-out-stock);
-    background-color: var(--badge-out-stock-bg);
-}
-.badge-out-stock::before {
-    background-color: var(--badge-out-stock);
-}
-
-/* Report Panel Elements */
-.grid-3 {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-    margin-bottom: 2rem;
-}
-
-.report-metric {
-    background-color: var(--surface-color);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1.5rem;
-    position: relative;
-    overflow: hidden;
-}
-
-.report-metric-title {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: var(--text-muted);
-    margin-bottom: 0.5rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.report-metric-value {
-    font-size: 2rem;
-    font-weight: 700;
-    color: #ffffff;
-}
-
-.report-metric-desc {
-    font-size: 0.8rem;
-    color: var(--text-muted);
-    margin-top: 0.5rem;
-}
-
-.report-metric::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 60px;
-    height: 60px;
-    background: radial-gradient(circle, rgba(79, 70, 229, 0.1) 0%, rgba(0,0,0,0) 70%);
-}
-
-/* Footer */
-.footer {
-    background-color: var(--surface-color);
-    border-top: 1px solid var(--border-color);
-    padding: 1.5rem;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.875rem;
-    margin-top: auto;
-}
-
-/* Responsive adjustments */
-@media (max-width: 768px) {
-    .container {
-        padding: 1rem;
-    }
-    
-    .header-banner {
-        flex-direction: column;
-        gap: 1rem;
-        text-align: center;
-        padding: 1rem;
-    }
-    
-    .navbar {
-        padding: 0 1rem;
-    }
-    
-    .navbar ul {
-        gap: 1rem;
-    }
-    
-    .navbar a {
-        padding: 1rem 0.15rem;
-        font-size: 0.875rem;
-    }
+/* --- Responsive: stack header/nav on small screens --- */
+@media (max-width:768px) {
+    .container { padding:1rem; }
+    .header-banner { flex-direction:column; gap:.75rem; text-align:center; padding:1rem; }
+    .navbar { padding:0 1rem; }
+    .navbar ul { gap:1rem; }
+    .navbar a { padding:.85rem .1rem; font-size:.8rem; }
 }

@@ -36,10 +36,4 @@ try {
         $e->getMessage()
     );
 }
-
-// 6. Reusable function to sanitize user inputs
-function safe_input($data) {
-    global $conn;
-    return $conn->real_escape_string(trim($data));
-}
 ?>
