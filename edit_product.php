@@ -1,9 +1,8 @@
 <?php
 require_once 'includes/header.php';
-?>
-<h1>Edit Product</h1>
-<?php
+
 $id = intval($_GET['id']);
+$error = null;
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $product_name = trim($_POST['product_name']);
@@ -21,7 +20,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     } else if ($category_id <= 0 || $supplier_id <= 0) {
         $error = "Please select valid category and supplier.";
     } else {
-
         $stmt = $conn->prepare("UPDATE products SET name=?, category_id=?, supplier_id=?, price=?, stock_qty=? WHERE product_id=?");
         $stmt->bind_param("siidii", $product_name, $category_id, $supplier_id, $product_price, $stock_qty, $id);
 
@@ -29,14 +27,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             header("Location: products.php?msg=Product+updated+successfully");
             exit();
         } else {
-            echo "Error updating product.";
+            $error = "Error updating product.";
         }
         $stmt->close();
     }
-}
-
-if (isset($error)) {
-    echo "<p style='color:red;'>" . htmlspecialchars($error) . "</p>";
 }
 
 $stmt = $conn->prepare("SELECT * FROM products WHERE product_id = ?");
@@ -47,41 +41,77 @@ $row = $result->fetch_assoc();
 $stmt->close();
 
 if (!$row) {
-    echo "<p style='color:red;'>Product not found.</p>";
+    echo "<div class='container'><div class='alert alert-error'>Product not found.</div></div>";
     require_once 'includes/footer.php';
     exit();
 }
 ?>
 
-<form method="POST"><br>
-    Product Name: <input type="text" name="product_name" value="<?= htmlspecialchars($row['name']) ?>" required><br>
-    Product Price: <input type="number" step="0.01" name="product_price" value="<?= htmlspecialchars($row['price']) ?>" required><br><br>
-    Stock Quantity: <input type="number" name="stock_qty" value="<?= htmlspecialchars($row['stock_qty']) ?>" required><br><br>
-    Category:
-    <select name="category_id" required>
-        <?php
-        $categories = $conn->query("SELECT * FROM categories");
-        while ($c = $categories->fetch_assoc()) {
-            $selected = ($c['category_id'] == $row['category_id']) ? 'selected' : '';
-            echo "<option value='{$c['category_id']}' $selected>" . htmlspecialchars($c['category_name']) . "</option>";
-        }
-        ?>
-    </select><br><br>
-    Supplier:
-    <select name="supplier_id" required>
-        <?php
-        $suppliers = $conn->query("SELECT * FROM suppliers");
-        while ($supplier = $suppliers->fetch_assoc()) {
-            $selected = ($supplier['supplier_id'] == $row['supplier_id']) ? 'selected' : '';
-            echo "<option value='{$supplier['supplier_id']}' $selected>" . htmlspecialchars($supplier['supplier_name']) . "</option>";
-        }
-        ?>
-    </select><br><br>
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <div class="card-header">
+            <h2 class="card-title">Edit Product</h2>
+        </div>
 
-    <button type="submit">Update Product</button>
-</form>
+        <?php if ($error): ?>
+            <div class="alert alert-error">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php endif; ?>
 
-<a href="products.php">Back to Products</a>
+        <form method="POST">
+            <div class="form-group">
+                <label for="product_name" class="form-label">Product Name</label>
+                <input type="text" id="product_name" name="product_name" class="form-control" 
+                       value="<?= htmlspecialchars($row['name']) ?>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="product_price" class="form-label">Product Price</label>
+                <input type="number" step="0.01" id="product_price" name="product_price" class="form-control" 
+                       value="<?= htmlspecialchars($row['price']) ?>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="stock_qty" class="form-label">Stock Quantity</label>
+                <input type="number" id="stock_qty" name="stock_qty" class="form-control" 
+                       value="<?= htmlspecialchars($row['stock_qty']) ?>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category_id" class="form-label">Category</label>
+                <select id="category_id" name="category_id" class="form-control" required>
+                    <?php
+                    $categories = $conn->query("SELECT * FROM categories");
+                    while ($c = $categories->fetch_assoc()) {
+                        $selected = ($c['category_id'] == $row['category_id']) ? 'selected' : '';
+                        echo "<option value='{$c['category_id']}' $selected>" . htmlspecialchars($c['category_name']) . "</option>";
+                    }
+                    ?>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="supplier_id" class="form-label">Supplier</label>
+                <select id="supplier_id" name="supplier_id" class="form-control" required>
+                    <?php
+                    $suppliers = $conn->query("SELECT * FROM suppliers");
+                    while ($supplier = $suppliers->fetch_assoc()) {
+                        $selected = ($supplier['supplier_id'] == $row['supplier_id']) ? 'selected' : '';
+                        echo "<option value='{$supplier['supplier_id']}' $selected>" . htmlspecialchars($supplier['supplier_name']) . "</option>";
+                    }
+                    ?>
+                </select>
+            </div>
+
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Update Product</button>
+                <a href="products.php" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
 <?php
 require_once 'includes/footer.php';
 ?>

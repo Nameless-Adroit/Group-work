@@ -50,12 +50,6 @@ $low_count = count($low_stock);
         <div class="report-metric-value"><?= $low_count ?></div>
         <div class="report-metric-desc">Products currently with stock levels below 5 units.</div>
     </div>
-
-    <div class="report-metric" style="border-left: 4px solid var(--badge-in-stock);">
-        <div class="report-metric-title">Business Location</div>
-        <div class="report-metric-value" style="font-size: 1.5rem; margin-top: 0.5rem;">East Africa</div>
-        <div class="report-metric-desc">Target currency: Kenya Shilling (KSh)</div>
-    </div>
 </div>
 
 <div style="display: grid; grid-template-columns: 1fr; gap: 2rem;">
