@@ -5,6 +5,34 @@ SYSTEM REQUIREMENTS
 - PHP 7.4 or higher
 - MySQL Database (XAMPP or WAMPP recommended)
 
+PROJECT FILE STRUCTURE
+│
+├── add_product.php          # Form and logic to add new inventory products
+├── delete_product.php       # Handles deletion of specific products
+├── edit_product.php         # Form and logic to update existing product details
+├── index.php                # System homepage / Dashboard overview
+├── products.php             # Main inventory list viewing and cookie tracking
+├── record_sale.php          # Form to process sales and automatically deduct stock
+├── sales_history.php        # Logs all recorded business transactions
+├── report.php               # Low stock alerts and top-performing products report
+├── view_product.php         # Detailed individual product viewing page
+│
+├── assets/
+│   └── css/
+│       └── style.css        # Centralized stylesheet for consistent UI styling
+│
+├── includes/
+│   ├── db.php               # MySQLi database connection file
+│   ├── footer.php           # Common page footer layout
+│   ├── header.php           # Page header, loading style.css and sessions
+│   └── nav.php              # Global navigation bar included across all pages
+│
+└── docs/
+    ├── database.sql         # Database schema creation and seed sample data
+    ├── ER-diagram.png       # Entity-Relationship diagram for database layout
+    ├── README.txt           # System configuration & group member documentation
+    └── report.docx          # Group documentation report
+
 INSTALLATION INSTRUCTIONS
 1. Extract the project folder into your web server's root directory (e.g., xampp/htdocs/ or wamp64/www/).
 2. Start Apache and MySQL from the XAMPP/WAMPP control panel.
